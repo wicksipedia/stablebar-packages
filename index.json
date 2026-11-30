@@ -1,0 +1,32 @@
+{
+  "packages": [
+    {
+      "archive": "github-prs-1.2.1.tar.gz",
+      "author": "wicksipedia",
+      "description": "Your open pull requests by stage: needs you, in review, ready to merge and checks running, with stacks, failed checks, conflicts and unresolved threads. Reads them with gh.",
+      "id": "github-prs",
+      "minimumVersion": "0.10.0-beta.20261101132945.557",
+      "name": "GitHub pull requests",
+      "screenshot": "github-prs-1.2.1-preview.png",
+      "sha256": "cdff68477d2c94fe1ea94688f1e05a118d96ceb43e52add8b266c85674fab0eb",
+      "source": "https://github.com/wicksipedia/stablebar-packages",
+      "version": "1.2.1",
+      "category": "developer",
+      "symbol": "arrow.triangle.pull"
+    },
+    {
+      "archive": "keep-awake-1.5.0.tar.gz",
+      "author": "wicksipedia",
+      "description": "Keep the Mac awake and unlocked for a set time or indefinitely, also with the lid closed, and stop at a battery level you choose. Needs no other app.",
+      "id": "keep-awake",
+      "minimumVersion": "0.10.0-beta.20261101132945.557",
+      "name": "Keep awake",
+      "screenshot": "keep-awake-1.5.0-preview.png",
+      "sha256": "92651e7d37fe2fd10453960fd165ab12020c6f1eff0b0439d4a1e972bbf866d4",
+      "source": "https://github.com/wicksipedia/stablebar-packages",
+      "version": "1.5.0",
+      "category": "system",
+      "symbol": "cup.and.saucer.fill"
+    }
+  ]
+}
