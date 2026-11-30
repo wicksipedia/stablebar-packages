@@ -1,0 +1,26 @@
+{
+  "id": "github-prs",
+  "name": "GitHub pull requests",
+  "version": "1.2.1",
+  "description": "Your open pull requests by stage: needs you, in review, ready to merge and checks running, with stacks, failed checks, conflicts and unresolved threads. Reads them with gh.",
+  "author": "wicksipedia",
+  "repository": "https://github.com/wicksipedia/stablebar-packages",
+  "entry": "config.json",
+  "screenshot": "preview.png",
+  "minimumVersion": "0.10.0-beta.20261101132945.557",
+  "requires": [
+    "gh",
+    "python3"
+  ],
+  "hosts": [
+    "api.github.com"
+  ],
+  "settings": {
+    "query": {
+      "type": "string",
+      "title": "Search qualifiers",
+      "default": "",
+      "description": "Added to author:@me, such as -repo:owner/name to leave a repository out."
+    }
+  }
+}

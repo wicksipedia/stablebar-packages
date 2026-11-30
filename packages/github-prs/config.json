@@ -1,0 +1,1585 @@
+{
+  "tokens": {
+    "red": {
+      "light": "#d70015",
+      "dark": "#ff453a"
+    },
+    "orange": {
+      "light": "#c93400",
+      "dark": "#ff9f0a"
+    },
+    "yellow": {
+      "light": "#a05a00",
+      "dark": "#ffd60a"
+    },
+    "green": {
+      "light": "#248a3d",
+      "dark": "#30d158"
+    },
+    "blue": {
+      "light": "#0040dd",
+      "dark": "#0a84ff"
+    },
+    "purple": {
+      "light": "#8944ab",
+      "dark": "#bf5af2"
+    },
+    "gray": {
+      "light": "#6e6e73",
+      "dark": "#98989d"
+    },
+    "textMuted": {
+      "light": "#6e6e73",
+      "dark": "#a1a1a6"
+    },
+    "surfaceRaised": {
+      "light": "#ffffff",
+      "dark": "#36383c"
+    },
+    "popupSurface": {
+      "light": "#f2f2f7",
+      "dark": "#1c1c1e"
+    }
+  },
+  "widgets": [
+    {
+      "id": "github-prs",
+      "type": "script",
+      "position": "right",
+      "command": "\"$PACKAGE_DIR/scripts/prs.py\"",
+      "interval": 120,
+      "tooltip": "Pull requests",
+      "environment": {
+        "PRS_QUERY": "@setting.query"
+      },
+      "layout": {
+        "type": "row",
+        "style": {
+          "spacing": 4
+        },
+        "children": [
+          {
+            "type": "symbol",
+            "name": "arrow.triangle.pull"
+          },
+          {
+            "type": "field",
+            "field": "count",
+            "hideWhenEmpty": "count"
+          },
+          {
+            "type": "symbol",
+            "name": "exclamationmark.circle.fill",
+            "showWhen": {
+              "field": "alert",
+              "equals": "true"
+            },
+            "style": {
+              "foreground": "@token.red",
+              "iconSize": 10
+            }
+          }
+        ]
+      },
+      "popup": {
+        "dismissOnAction": false,
+        "style": {
+          "width": 400,
+          "paddingHorizontal": 12,
+          "paddingVertical": 12,
+          "spacing": 8
+        },
+        "layout": {
+          "type": "column",
+          "children": [
+            {
+              "type": "field",
+              "field": "problem",
+              "hideWhenEmpty": "problem",
+              "wrap": true,
+              "style": {
+                "foreground": "@token.orange",
+                "paddingHorizontal": 6
+              }
+            },
+            {
+              "type": "row",
+              "style": {
+                "spacing": 8
+              },
+              "children": [
+                {
+                  "type": "column",
+                  "view": "needs",
+                  "style": {
+                    "spacing": 4,
+                    "paddingHorizontal": 10,
+                    "paddingVertical": 8,
+                    "cornerRadius": 12,
+                    "background": "@token.surfaceRaised",
+                    "width": 180
+                  },
+                  "children": [
+                    {
+                      "type": "row",
+                      "children": [
+                        {
+                          "type": "symbol",
+                          "name": "exclamationmark.circle.fill",
+                          "style": {
+                            "foreground": "@token.red",
+                            "iconSize": 20
+                          }
+                        },
+                        {
+                          "type": "field",
+                          "field": "n_needs",
+                          "alignment": "trailing",
+                          "style": {
+                            "fontSize": 20,
+                            "fontWeight": "bold"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "Needs You",
+                      "style": {
+                        "fontSize": 12,
+                        "foreground": "@token.textMuted",
+                        "fontWeight": "semibold"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "column",
+                  "view": "review",
+                  "style": {
+                    "spacing": 4,
+                    "paddingHorizontal": 10,
+                    "paddingVertical": 8,
+                    "cornerRadius": 12,
+                    "background": "@token.surfaceRaised",
+                    "width": 180
+                  },
+                  "children": [
+                    {
+                      "type": "row",
+                      "children": [
+                        {
+                          "type": "symbol",
+                          "name": "eye.circle.fill",
+                          "style": {
+                            "foreground": "@token.blue",
+                            "iconSize": 20
+                          }
+                        },
+                        {
+                          "type": "field",
+                          "field": "n_review",
+                          "alignment": "trailing",
+                          "style": {
+                            "fontSize": 20,
+                            "fontWeight": "bold"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "In Review",
+                      "style": {
+                        "fontSize": 12,
+                        "foreground": "@token.textMuted",
+                        "fontWeight": "semibold"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "style": {
+                "spacing": 8
+              },
+              "children": [
+                {
+                  "type": "column",
+                  "view": "ready",
+                  "style": {
+                    "spacing": 4,
+                    "paddingHorizontal": 10,
+                    "paddingVertical": 8,
+                    "cornerRadius": 12,
+                    "background": "@token.surfaceRaised",
+                    "width": 180
+                  },
+                  "children": [
+                    {
+                      "type": "row",
+                      "children": [
+                        {
+                          "type": "symbol",
+                          "name": "checkmark.circle.fill",
+                          "style": {
+                            "foreground": "@token.green",
+                            "iconSize": 20
+                          }
+                        },
+                        {
+                          "type": "field",
+                          "field": "n_ready",
+                          "alignment": "trailing",
+                          "style": {
+                            "fontSize": 20,
+                            "fontWeight": "bold"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "Ready to Merge",
+                      "style": {
+                        "fontSize": 12,
+                        "foreground": "@token.textMuted",
+                        "fontWeight": "semibold"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "column",
+                  "view": "running",
+                  "style": {
+                    "spacing": 4,
+                    "paddingHorizontal": 10,
+                    "paddingVertical": 8,
+                    "cornerRadius": 12,
+                    "background": "@token.surfaceRaised",
+                    "width": 180
+                  },
+                  "children": [
+                    {
+                      "type": "row",
+                      "children": [
+                        {
+                          "type": "symbol",
+                          "name": "clock.fill",
+                          "style": {
+                            "foreground": "@token.orange",
+                            "iconSize": 20
+                          }
+                        },
+                        {
+                          "type": "field",
+                          "field": "n_running",
+                          "alignment": "trailing",
+                          "style": {
+                            "fontSize": 20,
+                            "fontWeight": "bold"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": "Checks Running",
+                      "style": {
+                        "fontSize": 12,
+                        "foreground": "@token.textMuted",
+                        "fontWeight": "semibold"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "field",
+              "field": "empty",
+              "hideWhenEmpty": "empty",
+              "alignment": "center",
+              "style": {
+                "foreground": "@token.textMuted",
+                "paddingVertical": 8
+              }
+            },
+            {
+              "type": "list",
+              "source": "all",
+              "style": {
+                "spacing": 2
+              },
+              "row": {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "field",
+                    "field": "repo",
+                    "showWhen": {
+                      "field": "kind",
+                      "equals": "repo"
+                    },
+                    "style": {
+                      "fontWeight": "bold",
+                      "fontSize": 12,
+                      "paddingHorizontal": 6,
+                      "paddingVertical": 2
+                    }
+                  },
+                  {
+                    "type": "row",
+                    "openField": "url",
+                    "showWhen": {
+                      "field": "kind",
+                      "equals": "pr"
+                    },
+                    "style": {
+                      "spacing": 8,
+                      "paddingHorizontal": 6,
+                      "paddingVertical": 5,
+                      "cornerRadius": 8,
+                      "hoverBackground": "@token.surfaceRaised"
+                    },
+                    "children": [
+                      {
+                        "type": "row",
+                        "style": {
+                          "width": 12
+                        },
+                        "children": [
+                          {
+                            "type": "symbol",
+                            "name": "arrow.turn.down.right",
+                            "showWhen": {
+                              "field": "stacked",
+                              "equals": "true"
+                            },
+                            "style": {
+                              "foreground": "@token.textMuted",
+                              "iconSize": 10,
+                              "width": 12
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "row",
+                        "style": {
+                          "width": 18
+                        },
+                        "children": [
+                          {
+                            "type": "symbol",
+                            "name": "arrow.triangle.merge",
+                            "showWhen": {
+                              "field": "mark",
+                              "equals": "merged"
+                            },
+                            "style": {
+                              "foreground": "@token.purple",
+                              "iconSize": 14,
+                              "width": 18
+                            }
+                          },
+                          {
+                            "type": "symbol",
+                            "name": "xmark.circle.fill",
+                            "showWhen": {
+                              "field": "mark",
+                              "equals": "closed"
+                            },
+                            "style": {
+                              "foreground": "@token.gray",
+                              "iconSize": 14,
+                              "width": 18
+                            }
+                          },
+                          {
+                            "type": "symbol",
+                            "name": "pencil",
+                            "showWhen": {
+                              "field": "mark",
+                              "equals": "draft"
+                            },
+                            "style": {
+                              "foreground": "@token.gray",
+                              "iconSize": 14,
+                              "width": 18
+                            }
+                          },
+                          {
+                            "type": "symbol",
+                            "name": "exclamationmark.triangle.fill",
+                            "showWhen": {
+                              "field": "mark",
+                              "equals": "problem"
+                            },
+                            "style": {
+                              "foreground": "@token.red",
+                              "iconSize": 14,
+                              "width": 18
+                            }
+                          },
+                          {
+                            "type": "symbol",
+                            "name": "clock.fill",
+                            "showWhen": {
+                              "field": "mark",
+                              "equals": "running"
+                            },
+                            "style": {
+                              "foreground": "@token.orange",
+                              "iconSize": 14,
+                              "width": 18
+                            }
+                          },
+                          {
+                            "type": "symbol",
+                            "name": "bubble.left.fill",
+                            "showWhen": {
+                              "field": "mark",
+                              "equals": "talk"
+                            },
+                            "style": {
+                              "foreground": "@token.yellow",
+                              "iconSize": 14,
+                              "width": 18
+                            }
+                          },
+                          {
+                            "type": "symbol",
+                            "name": "checkmark.circle.fill",
+                            "showWhen": {
+                              "field": "mark",
+                              "equals": "approved"
+                            },
+                            "style": {
+                              "foreground": "@token.green",
+                              "iconSize": 14,
+                              "width": 18
+                            }
+                          },
+                          {
+                            "type": "symbol",
+                            "name": "clock",
+                            "showWhen": {
+                              "field": "mark",
+                              "equals": "waiting"
+                            },
+                            "style": {
+                              "foreground": "@token.gray",
+                              "iconSize": 14,
+                              "width": 18
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "column",
+                        "style": {
+                          "spacing": 2
+                        },
+                        "children": [
+                          {
+                            "type": "field",
+                            "field": "title"
+                          },
+                          {
+                            "type": "field",
+                            "field": "note",
+                            "style": {
+                              "fontSize": 11,
+                              "foreground": "@token.textMuted"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "field",
+                        "field": "age",
+                        "alignment": "trailing",
+                        "style": {
+                          "fontSize": 11,
+                          "foreground": "@token.textMuted",
+                          "width": 30
+                        }
+                      },
+                      {
+                        "type": "row",
+                        "style": {
+                          "width": 10
+                        },
+                        "children": [
+                          {
+                            "type": "symbol",
+                            "name": "circle.fill",
+                            "onClickField": "markRead",
+                            "showWhen": {
+                              "field": "unread",
+                              "equals": "true"
+                            },
+                            "style": {
+                              "foreground": "@token.blue",
+                              "iconSize": 8,
+                              "width": 10
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "type": "divider"
+            },
+            {
+              "type": "row",
+              "style": {
+                "paddingHorizontal": 6
+              },
+              "children": [
+                {
+                  "type": "field",
+                  "field": "updated",
+                  "onClick": "\"$PACKAGE_DIR/scripts/prs.py\" --refresh",
+                  "style": {
+                    "fontSize": 11,
+                    "foreground": "@token.textMuted"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "All Pull Requests",
+                  "open": "https://github.com/pulls",
+                  "alignment": "trailing",
+                  "style": {
+                    "fontSize": 11,
+                    "foreground": "@token.blue"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "views": {
+          "needs": {
+            "type": "column",
+            "children": [
+              {
+                "type": "text",
+                "text": "Needs You",
+                "style": {
+                  "fontWeight": "bold",
+                  "fontSize": 15
+                }
+              },
+              {
+                "type": "list",
+                "source": "needs",
+                "style": {
+                  "spacing": 2
+                },
+                "row": {
+                  "type": "row",
+                  "openField": "url",
+                  "showWhen": {
+                    "field": "kind",
+                    "equals": "pr"
+                  },
+                  "style": {
+                    "spacing": 8,
+                    "paddingHorizontal": 6,
+                    "paddingVertical": 5,
+                    "cornerRadius": 8,
+                    "hoverBackground": "@token.surfaceRaised"
+                  },
+                  "children": [
+                    {
+                      "type": "row",
+                      "style": {
+                        "width": 12
+                      },
+                      "children": [
+                        {
+                          "type": "symbol",
+                          "name": "arrow.turn.down.right",
+                          "showWhen": {
+                            "field": "stacked",
+                            "equals": "true"
+                          },
+                          "style": {
+                            "foreground": "@token.textMuted",
+                            "iconSize": 10,
+                            "width": 12
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "row",
+                      "style": {
+                        "width": 18
+                      },
+                      "children": [
+                        {
+                          "type": "symbol",
+                          "name": "arrow.triangle.merge",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "merged"
+                          },
+                          "style": {
+                            "foreground": "@token.purple",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        },
+                        {
+                          "type": "symbol",
+                          "name": "xmark.circle.fill",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "closed"
+                          },
+                          "style": {
+                            "foreground": "@token.gray",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        },
+                        {
+                          "type": "symbol",
+                          "name": "pencil",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "draft"
+                          },
+                          "style": {
+                            "foreground": "@token.gray",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        },
+                        {
+                          "type": "symbol",
+                          "name": "exclamationmark.triangle.fill",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "problem"
+                          },
+                          "style": {
+                            "foreground": "@token.red",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        },
+                        {
+                          "type": "symbol",
+                          "name": "clock.fill",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "running"
+                          },
+                          "style": {
+                            "foreground": "@token.orange",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        },
+                        {
+                          "type": "symbol",
+                          "name": "bubble.left.fill",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "talk"
+                          },
+                          "style": {
+                            "foreground": "@token.yellow",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        },
+                        {
+                          "type": "symbol",
+                          "name": "checkmark.circle.fill",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "approved"
+                          },
+                          "style": {
+                            "foreground": "@token.green",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        },
+                        {
+                          "type": "symbol",
+                          "name": "clock",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "waiting"
+                          },
+                          "style": {
+                            "foreground": "@token.gray",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "column",
+                      "style": {
+                        "spacing": 2
+                      },
+                      "children": [
+                        {
+                          "type": "field",
+                          "field": "title"
+                        },
+                        {
+                          "type": "field",
+                          "field": "subtitle",
+                          "style": {
+                            "fontSize": 11,
+                            "foreground": "@token.textMuted"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "field",
+                      "field": "age",
+                      "alignment": "trailing",
+                      "style": {
+                        "fontSize": 11,
+                        "foreground": "@token.textMuted",
+                        "width": 30
+                      }
+                    },
+                    {
+                      "type": "row",
+                      "style": {
+                        "width": 10
+                      },
+                      "children": [
+                        {
+                          "type": "symbol",
+                          "name": "circle.fill",
+                          "onClickField": "markRead",
+                          "showWhen": {
+                            "field": "unread",
+                            "equals": "true"
+                          },
+                          "style": {
+                            "foreground": "@token.blue",
+                            "iconSize": 8,
+                            "width": 10
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "divider"
+              },
+              {
+                "type": "row",
+                "style": {
+                  "paddingHorizontal": 6
+                },
+                "children": [
+                  {
+                    "type": "field",
+                    "field": "updated",
+                    "onClick": "\"$PACKAGE_DIR/scripts/prs.py\" --refresh",
+                    "style": {
+                      "fontSize": 11,
+                      "foreground": "@token.textMuted"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": "All Pull Requests",
+                    "open": "https://github.com/pulls",
+                    "alignment": "trailing",
+                    "style": {
+                      "fontSize": 11,
+                      "foreground": "@token.blue"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "review": {
+            "type": "column",
+            "children": [
+              {
+                "type": "text",
+                "text": "In Review",
+                "style": {
+                  "fontWeight": "bold",
+                  "fontSize": 15
+                }
+              },
+              {
+                "type": "list",
+                "source": "review",
+                "style": {
+                  "spacing": 2
+                },
+                "row": {
+                  "type": "row",
+                  "openField": "url",
+                  "showWhen": {
+                    "field": "kind",
+                    "equals": "pr"
+                  },
+                  "style": {
+                    "spacing": 8,
+                    "paddingHorizontal": 6,
+                    "paddingVertical": 5,
+                    "cornerRadius": 8,
+                    "hoverBackground": "@token.surfaceRaised"
+                  },
+                  "children": [
+                    {
+                      "type": "row",
+                      "style": {
+                        "width": 12
+                      },
+                      "children": [
+                        {
+                          "type": "symbol",
+                          "name": "arrow.turn.down.right",
+                          "showWhen": {
+                            "field": "stacked",
+                            "equals": "true"
+                          },
+                          "style": {
+                            "foreground": "@token.textMuted",
+                            "iconSize": 10,
+                            "width": 12
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "row",
+                      "style": {
+                        "width": 18
+                      },
+                      "children": [
+                        {
+                          "type": "symbol",
+                          "name": "arrow.triangle.merge",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "merged"
+                          },
+                          "style": {
+                            "foreground": "@token.purple",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        },
+                        {
+                          "type": "symbol",
+                          "name": "xmark.circle.fill",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "closed"
+                          },
+                          "style": {
+                            "foreground": "@token.gray",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        },
+                        {
+                          "type": "symbol",
+                          "name": "pencil",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "draft"
+                          },
+                          "style": {
+                            "foreground": "@token.gray",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        },
+                        {
+                          "type": "symbol",
+                          "name": "exclamationmark.triangle.fill",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "problem"
+                          },
+                          "style": {
+                            "foreground": "@token.red",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        },
+                        {
+                          "type": "symbol",
+                          "name": "clock.fill",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "running"
+                          },
+                          "style": {
+                            "foreground": "@token.orange",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        },
+                        {
+                          "type": "symbol",
+                          "name": "bubble.left.fill",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "talk"
+                          },
+                          "style": {
+                            "foreground": "@token.yellow",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        },
+                        {
+                          "type": "symbol",
+                          "name": "checkmark.circle.fill",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "approved"
+                          },
+                          "style": {
+                            "foreground": "@token.green",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        },
+                        {
+                          "type": "symbol",
+                          "name": "clock",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "waiting"
+                          },
+                          "style": {
+                            "foreground": "@token.gray",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "column",
+                      "style": {
+                        "spacing": 2
+                      },
+                      "children": [
+                        {
+                          "type": "field",
+                          "field": "title"
+                        },
+                        {
+                          "type": "field",
+                          "field": "subtitle",
+                          "style": {
+                            "fontSize": 11,
+                            "foreground": "@token.textMuted"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "field",
+                      "field": "age",
+                      "alignment": "trailing",
+                      "style": {
+                        "fontSize": 11,
+                        "foreground": "@token.textMuted",
+                        "width": 30
+                      }
+                    },
+                    {
+                      "type": "row",
+                      "style": {
+                        "width": 10
+                      },
+                      "children": [
+                        {
+                          "type": "symbol",
+                          "name": "circle.fill",
+                          "onClickField": "markRead",
+                          "showWhen": {
+                            "field": "unread",
+                            "equals": "true"
+                          },
+                          "style": {
+                            "foreground": "@token.blue",
+                            "iconSize": 8,
+                            "width": 10
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "divider"
+              },
+              {
+                "type": "row",
+                "style": {
+                  "paddingHorizontal": 6
+                },
+                "children": [
+                  {
+                    "type": "field",
+                    "field": "updated",
+                    "onClick": "\"$PACKAGE_DIR/scripts/prs.py\" --refresh",
+                    "style": {
+                      "fontSize": 11,
+                      "foreground": "@token.textMuted"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": "All Pull Requests",
+                    "open": "https://github.com/pulls",
+                    "alignment": "trailing",
+                    "style": {
+                      "fontSize": 11,
+                      "foreground": "@token.blue"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "ready": {
+            "type": "column",
+            "children": [
+              {
+                "type": "text",
+                "text": "Ready to Merge",
+                "style": {
+                  "fontWeight": "bold",
+                  "fontSize": 15
+                }
+              },
+              {
+                "type": "list",
+                "source": "ready",
+                "style": {
+                  "spacing": 2
+                },
+                "row": {
+                  "type": "row",
+                  "openField": "url",
+                  "showWhen": {
+                    "field": "kind",
+                    "equals": "pr"
+                  },
+                  "style": {
+                    "spacing": 8,
+                    "paddingHorizontal": 6,
+                    "paddingVertical": 5,
+                    "cornerRadius": 8,
+                    "hoverBackground": "@token.surfaceRaised"
+                  },
+                  "children": [
+                    {
+                      "type": "row",
+                      "style": {
+                        "width": 12
+                      },
+                      "children": [
+                        {
+                          "type": "symbol",
+                          "name": "arrow.turn.down.right",
+                          "showWhen": {
+                            "field": "stacked",
+                            "equals": "true"
+                          },
+                          "style": {
+                            "foreground": "@token.textMuted",
+                            "iconSize": 10,
+                            "width": 12
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "row",
+                      "style": {
+                        "width": 18
+                      },
+                      "children": [
+                        {
+                          "type": "symbol",
+                          "name": "arrow.triangle.merge",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "merged"
+                          },
+                          "style": {
+                            "foreground": "@token.purple",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        },
+                        {
+                          "type": "symbol",
+                          "name": "xmark.circle.fill",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "closed"
+                          },
+                          "style": {
+                            "foreground": "@token.gray",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        },
+                        {
+                          "type": "symbol",
+                          "name": "pencil",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "draft"
+                          },
+                          "style": {
+                            "foreground": "@token.gray",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        },
+                        {
+                          "type": "symbol",
+                          "name": "exclamationmark.triangle.fill",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "problem"
+                          },
+                          "style": {
+                            "foreground": "@token.red",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        },
+                        {
+                          "type": "symbol",
+                          "name": "clock.fill",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "running"
+                          },
+                          "style": {
+                            "foreground": "@token.orange",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        },
+                        {
+                          "type": "symbol",
+                          "name": "bubble.left.fill",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "talk"
+                          },
+                          "style": {
+                            "foreground": "@token.yellow",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        },
+                        {
+                          "type": "symbol",
+                          "name": "checkmark.circle.fill",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "approved"
+                          },
+                          "style": {
+                            "foreground": "@token.green",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        },
+                        {
+                          "type": "symbol",
+                          "name": "clock",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "waiting"
+                          },
+                          "style": {
+                            "foreground": "@token.gray",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "column",
+                      "style": {
+                        "spacing": 2
+                      },
+                      "children": [
+                        {
+                          "type": "field",
+                          "field": "title"
+                        },
+                        {
+                          "type": "field",
+                          "field": "subtitle",
+                          "style": {
+                            "fontSize": 11,
+                            "foreground": "@token.textMuted"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "field",
+                      "field": "age",
+                      "alignment": "trailing",
+                      "style": {
+                        "fontSize": 11,
+                        "foreground": "@token.textMuted",
+                        "width": 30
+                      }
+                    },
+                    {
+                      "type": "row",
+                      "style": {
+                        "width": 10
+                      },
+                      "children": [
+                        {
+                          "type": "symbol",
+                          "name": "circle.fill",
+                          "onClickField": "markRead",
+                          "showWhen": {
+                            "field": "unread",
+                            "equals": "true"
+                          },
+                          "style": {
+                            "foreground": "@token.blue",
+                            "iconSize": 8,
+                            "width": 10
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "divider"
+              },
+              {
+                "type": "row",
+                "style": {
+                  "paddingHorizontal": 6
+                },
+                "children": [
+                  {
+                    "type": "field",
+                    "field": "updated",
+                    "onClick": "\"$PACKAGE_DIR/scripts/prs.py\" --refresh",
+                    "style": {
+                      "fontSize": 11,
+                      "foreground": "@token.textMuted"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": "All Pull Requests",
+                    "open": "https://github.com/pulls",
+                    "alignment": "trailing",
+                    "style": {
+                      "fontSize": 11,
+                      "foreground": "@token.blue"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "running": {
+            "type": "column",
+            "children": [
+              {
+                "type": "text",
+                "text": "Checks Running",
+                "style": {
+                  "fontWeight": "bold",
+                  "fontSize": 15
+                }
+              },
+              {
+                "type": "list",
+                "source": "running",
+                "style": {
+                  "spacing": 2
+                },
+                "row": {
+                  "type": "row",
+                  "openField": "url",
+                  "showWhen": {
+                    "field": "kind",
+                    "equals": "pr"
+                  },
+                  "style": {
+                    "spacing": 8,
+                    "paddingHorizontal": 6,
+                    "paddingVertical": 5,
+                    "cornerRadius": 8,
+                    "hoverBackground": "@token.surfaceRaised"
+                  },
+                  "children": [
+                    {
+                      "type": "row",
+                      "style": {
+                        "width": 12
+                      },
+                      "children": [
+                        {
+                          "type": "symbol",
+                          "name": "arrow.turn.down.right",
+                          "showWhen": {
+                            "field": "stacked",
+                            "equals": "true"
+                          },
+                          "style": {
+                            "foreground": "@token.textMuted",
+                            "iconSize": 10,
+                            "width": 12
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "row",
+                      "style": {
+                        "width": 18
+                      },
+                      "children": [
+                        {
+                          "type": "symbol",
+                          "name": "arrow.triangle.merge",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "merged"
+                          },
+                          "style": {
+                            "foreground": "@token.purple",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        },
+                        {
+                          "type": "symbol",
+                          "name": "xmark.circle.fill",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "closed"
+                          },
+                          "style": {
+                            "foreground": "@token.gray",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        },
+                        {
+                          "type": "symbol",
+                          "name": "pencil",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "draft"
+                          },
+                          "style": {
+                            "foreground": "@token.gray",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        },
+                        {
+                          "type": "symbol",
+                          "name": "exclamationmark.triangle.fill",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "problem"
+                          },
+                          "style": {
+                            "foreground": "@token.red",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        },
+                        {
+                          "type": "symbol",
+                          "name": "clock.fill",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "running"
+                          },
+                          "style": {
+                            "foreground": "@token.orange",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        },
+                        {
+                          "type": "symbol",
+                          "name": "bubble.left.fill",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "talk"
+                          },
+                          "style": {
+                            "foreground": "@token.yellow",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        },
+                        {
+                          "type": "symbol",
+                          "name": "checkmark.circle.fill",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "approved"
+                          },
+                          "style": {
+                            "foreground": "@token.green",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        },
+                        {
+                          "type": "symbol",
+                          "name": "clock",
+                          "showWhen": {
+                            "field": "mark",
+                            "equals": "waiting"
+                          },
+                          "style": {
+                            "foreground": "@token.gray",
+                            "iconSize": 14,
+                            "width": 18
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "column",
+                      "style": {
+                        "spacing": 2
+                      },
+                      "children": [
+                        {
+                          "type": "field",
+                          "field": "title"
+                        },
+                        {
+                          "type": "field",
+                          "field": "subtitle",
+                          "style": {
+                            "fontSize": 11,
+                            "foreground": "@token.textMuted"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "field",
+                      "field": "age",
+                      "alignment": "trailing",
+                      "style": {
+                        "fontSize": 11,
+                        "foreground": "@token.textMuted",
+                        "width": 30
+                      }
+                    },
+                    {
+                      "type": "row",
+                      "style": {
+                        "width": 10
+                      },
+                      "children": [
+                        {
+                          "type": "symbol",
+                          "name": "circle.fill",
+                          "onClickField": "markRead",
+                          "showWhen": {
+                            "field": "unread",
+                            "equals": "true"
+                          },
+                          "style": {
+                            "foreground": "@token.blue",
+                            "iconSize": 8,
+                            "width": 10
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "divider"
+              },
+              {
+                "type": "row",
+                "style": {
+                  "paddingHorizontal": 6
+                },
+                "children": [
+                  {
+                    "type": "field",
+                    "field": "updated",
+                    "onClick": "\"$PACKAGE_DIR/scripts/prs.py\" --refresh",
+                    "style": {
+                      "fontSize": 11,
+                      "foreground": "@token.textMuted"
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "text": "All Pull Requests",
+                    "open": "https://github.com/pulls",
+                    "alignment": "trailing",
+                    "style": {
+                      "fontSize": 11,
+                      "foreground": "@token.blue"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "popupBackground": "@token.popupSurface"
+    }
+  ]
+}

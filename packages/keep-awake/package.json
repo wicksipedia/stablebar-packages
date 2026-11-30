@@ -1,0 +1,98 @@
+{
+  "id": "keep-awake",
+  "name": "Keep awake",
+  "version": "1.5.0",
+  "description": "Keep the Mac awake and unlocked for a set time or indefinitely, also with the lid closed, and stop at a battery level you choose. Needs no other app.",
+  "author": "wicksipedia",
+  "repository": "https://github.com/wicksipedia/stablebar-packages",
+  "entry": "config.json",
+  "screenshot": "preview.png",
+  "minimumVersion": "0.10.0-beta.20261101132945.557",
+  "settings": {
+    "duration": {
+      "type": "string",
+      "title": "Default session (minutes)",
+      "default": "60",
+      "choices": [
+        "15",
+        "30",
+        "60",
+        "120",
+        "240",
+        "indefinitely"
+      ]
+    },
+    "displaySleep": {
+      "type": "string",
+      "title": "Display sleep during sessions",
+      "default": "allow",
+      "choices": [
+        "allow",
+        "prevent"
+      ]
+    },
+    "jiggle": {
+      "type": "string",
+      "title": "Keep the screen unlocked",
+      "default": "on",
+      "choices": [
+        "on",
+        "off"
+      ],
+      "description": "After 30 seconds idle, it moves the mouse in place every minute, so the screen saver, the lock and away status in chat apps do not start."
+    },
+    "lidClosed": {
+      "type": "string",
+      "title": "With the lid closed",
+      "default": "stay awake",
+      "choices": [
+        "stay awake",
+        "sleep"
+      ],
+      "description": "Stay awake turns lid sleep off during a session. It needs the sudoers rule in the package's README."
+    },
+    "dimClosed": {
+      "type": "string",
+      "title": "Dim the display with the lid closed",
+      "default": "on",
+      "choices": [
+        "on",
+        "off"
+      ],
+      "description": "The display stays on behind a closed lid during a session. This sets its brightness to 0 and brings it back when the lid opens."
+    },
+    "batteryCutoff": {
+      "type": "string",
+      "title": "Turn off on battery at",
+      "default": "20%",
+      "choices": [
+        "never",
+        "10%",
+        "20%",
+        "30%",
+        "50%"
+      ]
+    },
+    "barDisplay": {
+      "type": "string",
+      "title": "Bar display",
+      "default": "status",
+      "choices": [
+        "status",
+        "icon"
+      ]
+    },
+    "clickAction": {
+      "type": "string",
+      "title": "Click the bar widget to",
+      "default": "toggle",
+      "choices": [
+        "toggle",
+        "controls"
+      ]
+    }
+  },
+  "permissions": [
+    "accessibility"
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "tokens": {
+    "surfaceRaised": {
+      "light": "#ffffff",
+      "dark": "#36383c"
+    },
+    "textMuted": {
+      "light": "#6e6e73",
+      "dark": "#a1a1a6"
+    }
+  },
+  "widgets": [
+    {
+      "id": "keep-awake",
+      "type": "script",
+      "position": "right",
+      "command": "\"$PACKAGE_DIR/scripts/session.sh\"",
+      "interval": 5,
+      "tooltip": "Keep awake controls",
+      "transition": "numeric",
+      "animation": {
+        "curve": "easeOut",
+        "duration": 0.22
+      },
+      "environment": {
+        "DURATION": "@setting.duration",
+        "DISPLAY_SLEEP": "@setting.displaySleep",
+        "BAR_DISPLAY": "@setting.barDisplay",
+        "CLICK_ACTION": "@setting.clickAction",
+        "JIGGLE": "@setting.jiggle",
+        "LID_CLOSED": "@setting.lidClosed",
+        "BATTERY_CUTOFF": "@setting.batteryCutoff",
+        "DIM_CLOSED": "@setting.dimClosed"
+      },
+      "popup": {
+        "openOnHover": false,
+        "dismissOnAction": false,
+        "animation": {
+          "curve": "easeOut",
+          "duration": 0.22
+        },
+        "style": {
+          "width": 280,
+          "paddingHorizontal": 12,
+          "paddingVertical": 12,
+          "spacing": 6
+        },
+        "layout": {
+          "type": "column",
+          "children": [
+            {
+              "type": "text",
+              "text": "Keep awake",
+              "style": {
+                "fontWeight": "bold",
+                "fontSize": 15,
+                "paddingHorizontal": 8,
+                "paddingVertical": 4
+              }
+            },
+            {
+              "type": "field",
+              "field": "status",
+              "transition": "fade",
+              "style": {
+                "foreground": "@token.textMuted",
+                "paddingHorizontal": 8,
+                "paddingVertical": 4
+              }
+            },
+            {
+              "type": "segmented",
+              "title": "Duration",
+              "source": "duration",
+              "options": [
+                {
+                  "title": "15m",
+                  "value": "15"
+                },
+                {
+                  "title": "30m",
+                  "value": "30"
+                },
+                {
+                  "title": "1h",
+                  "value": "60"
+                },
+                {
+                  "title": "2h",
+                  "value": "120"
+                },
+                {
+                  "title": "4h",
+                  "value": "240"
+                },
+                {
+                  "title": "∞",
+                  "value": "0"
+                }
+              ],
+              "onChange": "\"$PACKAGE_DIR/scripts/control.sh\" duration",
+              "style": {
+                "paddingHorizontal": 8,
+                "paddingVertical": 6
+              }
+            },
+            {
+              "type": "divider"
+            },
+            {
+              "type": "row",
+              "onClick": "\"$PACKAGE_DIR/scripts/control.sh\" timed",
+              "animation": {
+                "curve": "easeOut",
+                "duration": 0.22
+              },
+              "style": {
+                "paddingHorizontal": 8,
+                "paddingVertical": 9,
+                "spacing": 10,
+                "cornerRadius": 8,
+                "hoverBackground": "@token.surfaceRaised"
+              },
+              "children": [
+                {
+                  "type": "symbol",
+                  "source": "timedIcon",
+                  "style": {
+                    "width": 18
+                  }
+                },
+                {
+                  "type": "field",
+                  "field": "timedLabel"
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "onClick": "\"$PACKAGE_DIR/scripts/control.sh\" stop",
+              "animation": {
+                "curve": "easeOut",
+                "duration": 0.22
+              },
+              "style": {
+                "paddingHorizontal": 8,
+                "paddingVertical": 9,
+                "spacing": 10,
+                "cornerRadius": 8,
+                "hoverBackground": "@token.surfaceRaised"
+              },
+              "children": [
+                {
+                  "type": "symbol",
+                  "name": "stop.circle",
+                  "style": {
+                    "width": 18
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "End session"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "hoverLayout": {
+        "type": "column",
+        "style": {
+          "spacing": 6
+        },
+        "children": [
+          {
+            "type": "field",
+            "field": "left",
+            "alignment": "center",
+            "transition": "numeric",
+            "style": {
+              "fontWeight": "semibold"
+            }
+          },
+          {
+            "type": "segmented",
+            "title": "Duration",
+            "source": "duration",
+            "options": [
+              {
+                "title": "15m",
+                "value": "15"
+              },
+              {
+                "title": "30m",
+                "value": "30"
+              },
+              {
+                "title": "1h",
+                "value": "60"
+              },
+              {
+                "title": "2h",
+                "value": "120"
+              },
+              {
+                "title": "4h",
+                "value": "240"
+              },
+              {
+                "title": "∞",
+                "value": "0"
+              }
+            ],
+            "onChange": "\"$PACKAGE_DIR/scripts/control.sh\" duration",
+            "style": {
+              "width": 260
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

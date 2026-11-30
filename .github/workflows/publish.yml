@@ -1,0 +1,47 @@
+name: Publish
+on:
+  push:
+    branches: [main]
+    paths: [packages/**]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: macos-latest
+    env:
+      SOURCE_NAME: wicksipedia
+      GH_TOKEN: ${{ github.token }}
+      STORE_URL: https://raw.githubusercontent.com/${{ github.repository }}/store/index.json
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get StableBar
+        run: |
+          gh release download --repo stablebox/StableBar --pattern StableBar.dmg --dir "$RUNNER_TEMP"
+          hdiutil attach -nobrowse -readonly -mountpoint "$RUNNER_TEMP/stablebar" "$RUNNER_TEMP/StableBar.dmg"
+      - name: Build and publish
+        run: |
+          remote="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git"
+          if git ls-remote --exit-code --heads "$remote" store > /dev/null; then
+            git clone --branch store --single-branch "$remote" store
+          else
+            git init --initial-branch store store
+            git -C store remote add origin "$remote"
+          fi
+          previous=()
+          if [ -f store/index.json ]; then previous=(--previous store/index.json); fi
+          "$RUNNER_TEMP/stablebar/StableBar.app/Contents/MacOS/StableBar" --build-source packages dist "${previous[@]}" --url "$STORE_URL" --name "$SOURCE_NAME"
+          # --build-source leaves out the Store's category and symbol, so take them from listing.json.
+          python3 - <<'PY'
+          import json
+          listing = json.load(open("listing.json"))
+          index = json.load(open("dist/index.json"))
+          for entry in index["packages"]:
+              entry.update(listing.get(entry["id"], {}))
+          json.dump(index, open("dist/index.json", "w"), indent=2)
+          PY
+          cp dist/* store/
+          cd store
+          git add --all
+          git -c user.name=github-actions -c user.email=actions@github.com commit --message "Publish packages" || exit 0
+          git push origin store
