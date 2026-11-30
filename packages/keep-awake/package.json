@@ -1,8 +1,8 @@
 {
   "id": "keep-awake",
   "name": "Keep awake",
-  "version": "1.5.0",
-  "description": "Keep the Mac awake and unlocked for a set time or indefinitely, also with the lid closed, and stop at a battery level you choose. Needs no other app.",
+  "version": "1.5.1",
+  "description": "Keeps your Mac awake and unlocked for a set time or until you stop it. It can stay awake with the lid closed and the display dimmed, and stops at a battery level you pick. No other app needed.",
   "author": "wicksipedia",
   "repository": "https://github.com/wicksipedia/stablebar-packages",
   "entry": "config.json",

@@ -1,7 +1,7 @@
 {
   "id": "github-prs",
   "name": "GitHub pull requests",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Your open pull requests by stage: needs you, in review, ready to merge and checks running, with stacks, failed checks, conflicts and unresolved threads. Reads them with gh.",
   "author": "wicksipedia",
   "repository": "https://github.com/wicksipedia/stablebar-packages",
