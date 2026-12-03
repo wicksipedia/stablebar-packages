@@ -1,16 +1,16 @@
 {
   "packages": [
     {
-      "archive": "airpods-1.0.0.tar.gz",
+      "archive": "airpods-1.0.1.tar.gz",
       "author": "wicksipedia",
       "description": "Battery and noise control for connected AirPods Pro and AirPods Max, including the AirPods Max battery that macOS hides from most tools. Noise control needs airpods-control.",
       "id": "airpods",
       "minimumVersion": "0.10.0-beta.20261101132945.557",
       "name": "AirPods",
-      "screenshot": "airpods-1.0.0-preview.png",
-      "sha256": "d76bdd0e8921b9675961d860b67137ce2bc8f5664369328b6d7067731669c5b5",
+      "screenshot": "airpods-1.0.1-preview.png",
+      "sha256": "27659d3121d3f8034d11103ca06f1f00b63f235c72fae5f82ba75b86fd3f009b",
       "source": "https://github.com/wicksipedia/stablebar-packages",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "system",
       "symbol": "airpods.pro"
     },
