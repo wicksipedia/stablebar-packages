@@ -34,7 +34,7 @@
       "id": "airpods",
       "type": "script",
       "position": "right",
-      "command": "\"$PACKAGE_DIR/scripts/airpods.py\"",
+      "command": "\"$PACKAGE_DIR/scripts/widget.sh\"",
       "interval": 5,
       "timeout": 10,
       "events": [
