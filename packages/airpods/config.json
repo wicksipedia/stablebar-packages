@@ -1,0 +1,320 @@
+{
+  "tokens": {
+    "surfaceRaised": {
+      "light": "#ffffff",
+      "dark": "#36383c"
+    },
+    "textMuted": {
+      "light": "#6e6e73",
+      "dark": "#a1a1a6"
+    },
+    "track": {
+      "light": "#e5e5ea",
+      "dark": "#48484a"
+    },
+    "red": {
+      "light": "#ff3b30",
+      "dark": "#ff453a"
+    },
+    "green": {
+      "light": "#34c759",
+      "dark": "#30d158"
+    },
+    "accent": {
+      "light": "#007aff",
+      "dark": "#0a84ff"
+    },
+    "popupSurface": {
+      "light": "#f2f2f7",
+      "dark": "#1c1c1e"
+    }
+  },
+  "widgets": [
+    {
+      "id": "airpods",
+      "type": "script",
+      "position": "right",
+      "command": "\"$PACKAGE_DIR/scripts/airpods.py\"",
+      "interval": 5,
+      "timeout": 10,
+      "events": [
+        "wake",
+        "volumeChange"
+      ],
+      "tooltip": "AirPods",
+      "transition": "numeric",
+      "environment": {},
+      "layout": {
+        "type": "row",
+        "style": {
+          "spacing": 4
+        },
+        "children": [
+          {
+            "type": "symbol",
+            "source": "symbol"
+          },
+          {
+            "type": "field",
+            "field": "battery",
+            "hideWhenEmpty": "battery",
+            "hideWhen": {
+              "field": "low",
+              "equals": "true"
+            }
+          },
+          {
+            "type": "field",
+            "field": "battery",
+            "showWhen": {
+              "field": "low",
+              "equals": "true"
+            },
+            "style": {
+              "foreground": "@token.red"
+            }
+          }
+        ]
+      },
+      "popup": {
+        "dismissOnAction": false,
+        "style": {
+          "width": 280,
+          "paddingHorizontal": 12,
+          "paddingVertical": 12,
+          "spacing": 6
+        },
+        "layout": {
+          "type": "column",
+          "children": [
+            {
+              "type": "list",
+              "source": "items",
+              "style": {
+                "spacing": 2
+              },
+              "row": {
+                "type": "column",
+                "children": [
+                  {
+                    "type": "row",
+                    "showWhen": {
+                      "field": "kind",
+                      "equals": "device"
+                    },
+                    "style": {
+                      "spacing": 10,
+                      "paddingHorizontal": 8,
+                      "paddingVertical": 4
+                    },
+                    "children": [
+                      {
+                        "type": "symbol",
+                        "source": "symbol",
+                        "style": {
+                          "iconSize": 22,
+                          "width": 28
+                        }
+                      },
+                      {
+                        "type": "column",
+                        "alignment": "leading",
+                        "style": {
+                          "spacing": 1
+                        },
+                        "children": [
+                          {
+                            "type": "field",
+                            "field": "name",
+                            "style": {
+                              "fontWeight": "bold",
+                              "fontSize": 14
+                            }
+                          },
+                          {
+                            "type": "field",
+                            "field": "model",
+                            "hideWhenEmpty": "model",
+                            "style": {
+                              "foreground": "@token.textMuted",
+                              "fontSize": 11
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "row",
+                    "showWhen": {
+                      "field": "kind",
+                      "equals": "battery"
+                    },
+                    "style": {
+                      "spacing": 10,
+                      "paddingHorizontal": 8,
+                      "paddingVertical": 3
+                    },
+                    "children": [
+                      {
+                        "type": "field",
+                        "field": "part",
+                        "style": {
+                          "width": 56,
+                          "foreground": "@token.textMuted"
+                        }
+                      },
+                      {
+                        "type": "progress",
+                        "source": "level",
+                        "height": 6,
+                        "style": {
+                          "accent": "@token.green",
+                          "background": "@token.track"
+                        },
+                        "hideWhen": {
+                          "field": "low",
+                          "equals": "true"
+                        }
+                      },
+                      {
+                        "type": "progress",
+                        "source": "level",
+                        "height": 6,
+                        "style": {
+                          "accent": "@token.red",
+                          "background": "@token.track"
+                        },
+                        "showWhen": {
+                          "field": "low",
+                          "equals": "true"
+                        }
+                      },
+                      {
+                        "type": "field",
+                        "field": "percent",
+                        "alignment": "trailing",
+                        "style": {
+                          "width": 40,
+                          "fontWeight": "semibold"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "field",
+                    "field": "text",
+                    "showWhen": {
+                      "field": "kind",
+                      "equals": "note"
+                    },
+                    "style": {
+                      "foreground": "@token.textMuted",
+                      "fontSize": 11,
+                      "paddingHorizontal": 8,
+                      "paddingVertical": 2
+                    }
+                  },
+                  {
+                    "type": "column",
+                    "showWhen": {
+                      "field": "kind",
+                      "equals": "header"
+                    },
+                    "style": {
+                      "spacing": 6,
+                      "paddingVertical": 4
+                    },
+                    "children": [
+                      {
+                        "type": "divider"
+                      },
+                      {
+                        "type": "field",
+                        "field": "text",
+                        "style": {
+                          "foreground": "@token.textMuted",
+                          "fontSize": 11,
+                          "fontWeight": "semibold",
+                          "paddingHorizontal": 8
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "row",
+                    "showWhen": {
+                      "field": "kind",
+                      "equals": "mode"
+                    },
+                    "onClickField": "run",
+                    "style": {
+                      "spacing": 10,
+                      "paddingHorizontal": 8,
+                      "paddingVertical": 7,
+                      "cornerRadius": 8,
+                      "hoverBackground": "@token.surfaceRaised"
+                    },
+                    "children": [
+                      {
+                        "type": "symbol",
+                        "source": "icon",
+                        "style": {
+                          "width": 18
+                        }
+                      },
+                      {
+                        "type": "field",
+                        "field": "title"
+                      },
+                      {
+                        "type": "symbol",
+                        "name": "checkmark",
+                        "showWhen": {
+                          "field": "current",
+                          "equals": "true"
+                        },
+                        "style": {
+                          "foreground": "@token.accent",
+                          "width": 16
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "type": "divider"
+            },
+            {
+              "type": "row",
+              "onClick": "open 'x-apple.systempreferences:com.apple.Sound-Settings.extension'",
+              "style": {
+                "spacing": 10,
+                "paddingHorizontal": 8,
+                "paddingVertical": 7,
+                "cornerRadius": 8,
+                "hoverBackground": "@token.surfaceRaised"
+              },
+              "children": [
+                {
+                  "type": "symbol",
+                  "name": "speaker.wave.2.circle",
+                  "style": {
+                    "width": 18
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "Sound Settings…"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "popupBackground": "@token.popupSurface"
+    }
+  ]
+}

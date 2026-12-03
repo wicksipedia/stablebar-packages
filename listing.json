@@ -1,4 +1,14 @@
 {
-  "keep-awake": { "category": "system", "symbol": "cup.and.saucer.fill" },
-  "github-prs": { "category": "developer", "symbol": "arrow.triangle.pull" }
+  "keep-awake": {
+    "category": "system",
+    "symbol": "cup.and.saucer.fill"
+  },
+  "github-prs": {
+    "category": "developer",
+    "symbol": "arrow.triangle.pull"
+  },
+  "airpods": {
+    "category": "system",
+    "symbol": "airpods.pro"
+  }
 }

@@ -1,0 +1,14 @@
+{
+  "id": "airpods",
+  "name": "AirPods",
+  "version": "1.0.0",
+  "description": "Battery and noise control for connected AirPods Pro and AirPods Max, including the AirPods Max battery that macOS hides from most tools. Noise control needs airpods-control.",
+  "author": "wicksipedia",
+  "repository": "https://github.com/wicksipedia/stablebar-packages",
+  "entry": "config.json",
+  "minimumVersion": "0.10.0-beta.20261101132945.557",
+  "permissions": [
+    "bluetooth"
+  ],
+  "screenshot": "preview.png"
+}
