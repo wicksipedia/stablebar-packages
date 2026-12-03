@@ -1,8 +1,23 @@
 {
   "packages": [
     {
+      "archive": "airpods-1.0.0.tar.gz",
+      "author": "wicksipedia",
+      "description": "Battery and noise control for connected AirPods Pro and AirPods Max, including the AirPods Max battery that macOS hides from most tools. Noise control needs airpods-control.",
+      "id": "airpods",
+      "minimumVersion": "0.10.0-beta.20261101132945.557",
+      "name": "AirPods",
+      "screenshot": "airpods-1.0.0-preview.png",
+      "sha256": "d76bdd0e8921b9675961d860b67137ce2bc8f5664369328b6d7067731669c5b5",
+      "source": "https://github.com/wicksipedia/stablebar-packages",
+      "version": "1.0.0",
+      "category": "system",
+      "symbol": "airpods.pro"
+    },
+    {
       "archive": "github-prs-1.2.2.tar.gz",
       "author": "wicksipedia",
+      "category": "developer",
       "description": "Your open pull requests by stage: needs you, in review, ready to merge and checks running, with stacks, failed checks, conflicts and unresolved threads. Reads them with gh.",
       "id": "github-prs",
       "minimumVersion": "0.10.0-beta.20261101132945.557",
@@ -10,13 +25,13 @@
       "screenshot": "github-prs-1.2.2-preview.png",
       "sha256": "71abb3f45b43ce3cd2c0f907af8ea29c2c87b91eff731de21e6e59218d354951",
       "source": "https://github.com/wicksipedia/stablebar-packages",
-      "version": "1.2.2",
-      "category": "developer",
-      "symbol": "arrow.triangle.pull"
+      "symbol": "arrow.triangle.pull",
+      "version": "1.2.2"
     },
     {
       "archive": "keep-awake-1.5.1.tar.gz",
       "author": "wicksipedia",
+      "category": "system",
       "description": "Keeps your Mac awake and unlocked for a set time or until you stop it. It can stay awake with the lid closed and the display dimmed, and stops at a battery level you pick. No other app needed.",
       "id": "keep-awake",
       "minimumVersion": "0.10.0-beta.20261101132945.557",
@@ -24,9 +39,8 @@
       "screenshot": "keep-awake-1.5.1-preview.png",
       "sha256": "e0f1e5ead7de7b64d9e6bc37dc7bc461117260b7124a12eedb87d5f0d5a83b47",
       "source": "https://github.com/wicksipedia/stablebar-packages",
-      "version": "1.5.1",
-      "category": "system",
-      "symbol": "cup.and.saucer.fill"
+      "symbol": "cup.and.saucer.fill",
+      "version": "1.5.1"
     }
   ]
 }
