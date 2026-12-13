@@ -30,9 +30,32 @@ start() {
     end=$(( $(date +%s) + $1 * 60 ))
   fi
   # A session of its own, so that StableBar's end of this command ends nothing.
-  nohup /usr/bin/perl -MPOSIX -e 'POSIX::setsid(); exec @ARGV' \
+  nohup /usr/bin/perl -MPOSIX -e 'POSIX::setsid(); exec @ARGV or exit 127' \
     "$(dirname "$0")/keeper.sh" "$end" "$DISPLAY_SLEEP" "$LID" "$CUTOFF" "$JIGGLE" "$DIM_CLOSED" \
     </dev/null >/dev/null 2>&1 &
+  # nohup and perl exec, so $! is also the keeper's pid.
+  child=$!
+  # The keeper writes its files after it starts. Wait for them, or the next
+  # session.sh shows no session.
+  tries=40
+  while [ "$tries" -gt 0 ]; do
+    if read -r pid 2>/dev/null < "$PID_FILE" && [ "$pid" = "$child" ] &&
+      read -r session 2>/dev/null < "$SESSION_FILE" &&
+      [ "$session" = "$end $DISPLAY_SLEEP $LID $CUTOFF $JIGGLE $DIM_CLOSED" ]; then
+      return 0
+    fi
+    if ! kill -0 "$child" 2>/dev/null; then
+      # The keeper exits 0 when it stops by itself at the end time or the battery cutoff.
+      wait "$child" && return 0
+      break
+    fi
+    tries=$((tries - 1))
+    sleep 0.05
+  done
+  # A keeper without its pid file cannot be stopped later.
+  [ "$tries" -gt 0 ] || kill "$child" 2>/dev/null
+  [ -f "$REASON_FILE" ] || printf 'Keep awake did not start\n' > "$REASON_FILE"
+  return 1
 }
 
 # Starts the session again with new options, at the same end time.

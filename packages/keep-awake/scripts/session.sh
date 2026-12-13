@@ -12,7 +12,6 @@ reason=""
 if keeper_pid >/dev/null && read -r _ s_display s_lid s_cutoff s_jiggle s_dim < "$SESSION_FILE" \
   && [ "$s_display $s_lid $s_cutoff $s_jiggle $s_dim" != "$DISPLAY_SLEEP $LID $CUTOFF $JIGGLE $DIM_CLOSED" ]; then
   "$(dirname "$0")/control.sh" restart
-  sleep 0.3
 fi
 
 icon=cup.and.saucer
