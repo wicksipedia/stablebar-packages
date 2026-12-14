@@ -1,0 +1,9 @@
+{
+  "id": "powerpoint-presenter",
+  "name": "PowerPoint Presenter",
+  "version": "1.0.0",
+  "description": "Hide StableBar on all displays during a full-screen Microsoft PowerPoint slide show and show it again when the show ends.",
+  "author": "wicksipedia",
+  "entry": "config.json",
+  "permissions": ["automation"]
+}

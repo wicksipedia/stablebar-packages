@@ -10,5 +10,9 @@
   "airpods": {
     "category": "system",
     "symbol": "airpods.pro"
+  },
+  "powerpoint-presenter": {
+    "category": "utilities",
+    "symbol": "rectangle.on.rectangle"
   }
 }
