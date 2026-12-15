@@ -1,0 +1,19 @@
+{
+  "providers": {
+    "powerpoint-presenter": {
+      "type": "stream",
+      "command": "exec \"$PACKAGE_DIR/scripts/watch.sh\"",
+      "whenVisible": false,
+      "interval": 5
+    }
+  },
+  "widgets": [
+    {
+      "id": "powerpoint-presenter",
+      "type": "provider",
+      "provider": "powerpoint-presenter",
+      "position": "right",
+      "tooltip": "PowerPoint Presenter needs access to Microsoft PowerPoint. Check System Settings → Privacy & Security → Automation."
+    }
+  ]
+}
