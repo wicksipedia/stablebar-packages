@@ -9,6 +9,7 @@ package, and this repository publishes them all as one StableBar source.
 | [GitHub pull requests](packages/github-prs/README.md) | Counts the pull requests you opened by stage, lists them by repository with stacks in order, and lets you mark one read until it changes. It reads GitHub through [`gh`](https://cli.github.com). |
 | [AirPods](packages/airpods/README.md) | Shows the battery of your AirPods Pro or AirPods Max in the bar, with a bar for each earbud and the case, and switches noise control from the popup. |
 | [PowerPoint Presenter](packages/powerpoint-presenter) | Hides StableBar on all displays during a full-screen Microsoft PowerPoint slide show and shows it again when the show ends. |
+| [ChatGPT Dot](packages/chatgpt-dot/README.md) | Click your Dot’s avatar to open the conversation panel. |
 
 ## Install
 

@@ -14,5 +14,9 @@
   "powerpoint-presenter": {
     "category": "utilities",
     "symbol": "rectangle.on.rectangle"
+  },
+  "chatgpt-dot": {
+    "category": "apps",
+    "symbol": "circle.fill"
   }
 }

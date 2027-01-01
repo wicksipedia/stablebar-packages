@@ -1,0 +1,10 @@
+{
+  "id": "chatgpt-dot",
+  "name": "ChatGPT Dot",
+  "version": "1.0.2",
+  "description": "Click your Dot’s avatar to open the conversation panel.",
+  "author": "wicksipedia",
+  "repository": "https://github.com/wicksipedia/stablebar-packages",
+  "entry": "config.json",
+  "minimumVersion": "0.16.0"
+}

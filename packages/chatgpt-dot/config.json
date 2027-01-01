@@ -1,0 +1,29 @@
+{
+  "widgets": [
+    {
+      "id": "chatgpt-dot",
+      "type": "script",
+      "position": "right",
+      "command": "\"$PACKAGE_DIR/scripts/avatar.sh\"",
+      "interval": 60,
+      "tooltip": "Open ChatGPT Dot",
+      "layout": {
+        "type": "row",
+        "openMenuBarItem": { "app": "com.openai.sky.app" },
+        "children": [
+          {
+            "type": "image",
+            "source": "avatar",
+            "hideWhenEmpty": "avatar",
+            "style": { "width": 22, "height": 22 }
+          },
+          {
+            "type": "symbol",
+            "source": "fallback",
+            "hideWhenEmpty": "fallback"
+          }
+        ]
+      }
+    }
+  ]
+}
