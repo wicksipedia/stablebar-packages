@@ -15,6 +15,19 @@
       "version": "1.0.1"
     },
     {
+      "archive": "chatgpt-dot-1.0.2.tar.gz",
+      "author": "wicksipedia",
+      "description": "Click your Dot\u2019s avatar to open the conversation panel.",
+      "id": "chatgpt-dot",
+      "minimumVersion": "0.16.0",
+      "name": "ChatGPT Dot",
+      "sha256": "ad022e2a48fd50470c917662c96f5f2a65bcb208315ec86ad6561764a82d3517",
+      "source": "https://github.com/wicksipedia/stablebar-packages",
+      "version": "1.0.2",
+      "category": "apps",
+      "symbol": "circle.fill"
+    },
+    {
       "archive": "github-prs-1.2.2.tar.gz",
       "author": "wicksipedia",
       "category": "developer",
@@ -45,13 +58,13 @@
     {
       "archive": "powerpoint-presenter-1.0.0.tar.gz",
       "author": "wicksipedia",
+      "category": "utilities",
       "description": "Hide StableBar on all displays during a full-screen Microsoft PowerPoint slide show and show it again when the show ends.",
       "id": "powerpoint-presenter",
       "name": "PowerPoint Presenter",
       "sha256": "e9ba44dfb4841157d85b9d0bc6d38a65fefc0e6be9180f66585b31d637e44ffb",
-      "version": "1.0.0",
-      "category": "utilities",
-      "symbol": "rectangle.on.rectangle"
+      "symbol": "rectangle.on.rectangle",
+      "version": "1.0.0"
     }
   ]
 }
